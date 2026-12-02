@@ -145,3 +145,9 @@ fi
 export PATH="$HOME/.grok/bin:$PATH"
 [[ -r "$HOME/.grok/completions/bash/grok.bash" ]] && source "$HOME/.grok/completions/bash/grok.bash"
 # <<< grok installer <<<
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/z/google-cloud-sdk/path.bash.inc' ]; then . '/home/z/google-cloud-sdk/path.bash.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/z/google-cloud-sdk/completion.bash.inc' ]; then . '/home/z/google-cloud-sdk/completion.bash.inc'; fi
