@@ -1,7 +1,8 @@
 # /home/z
 I like keeping my home clean. There should be:
 
- - .agent-tools (Dumping ground for agent files, personal configs and instructions)
+ - .agent-tools (Dumping ground for agent files, personal configs and
+   instructions)
  - Desktop
  - dev (all software development/programming/repos and tooling)
  - Documents (Personal documents)
