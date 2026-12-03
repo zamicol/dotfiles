@@ -25,3 +25,8 @@ export GOPATH=$HOME/dev/go
 export GOBIN=$HOME/dev/go/bin
 export PATH=$GOPATH/bin:$HOME/.local/go/bin:/usr/local/go/bin:$PATH
 export GOPRIVATE="github.com/zamicol/gitversion,github.com/cyphrme/*"
+
+# Keep state/caches out of ~ (also sourced from bashrc).
+if [ -f "$HOME/.dotfiles/env.sh" ]; then
+	. "$HOME/.dotfiles/env.sh"
+fi

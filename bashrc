@@ -15,6 +15,10 @@ export PATH="$HOME/.local/go/bin:$PATH"
 # See private/profile for more.
 #
 
+# Keep shell/tool state out of ~. Portable across machines.
+# This file also lives in profile so GUI sessions get GTK2_RC_FILES.
+. "$HOME/.dotfiles/env.sh"
+
 # Set default editor.
 export VISUAL=vim
 export EDITOR="$VISUAL"
@@ -147,7 +151,10 @@ export PATH="$HOME/.grok/bin:$PATH"
 # <<< grok installer <<<
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/home/z/google-cloud-sdk/path.bash.inc' ]; then . '/home/z/google-cloud-sdk/path.bash.inc'; fi
+for _gc in "$HOME/dev/google-cloud-sdk" "$HOME/google-cloud-sdk"; do
+  if [ -f "$_gc/path.bash.inc" ]; then . "$_gc/path.bash.inc"; break; fi
+done
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/home/z/google-cloud-sdk/completion.bash.inc' ]; then . '/home/z/google-cloud-sdk/completion.bash.inc'; fi
+if [ -n "$_gc" ] && [ -f "$_gc/completion.bash.inc" ]; then . "$_gc/completion.bash.inc"; fi
+unset _gc
